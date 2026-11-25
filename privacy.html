@@ -30,7 +30,7 @@
   <div class="head col">
     <span class="lab">Privacy</span>
     <h1>What we collect, and what we don't.</h1>
-    <p class="stamp">Last updated 24 November 2026 · Applies to Yumloop games and yumloop.net</p>
+    <p class="stamp">Last updated 25 November 2026 · Applies to Yumloop games (Sightline on iPhone, iPad, Android and Steam, and the Sightline demo) and yumloop.net · YUMLOOP GAMES LTD, United Kingdom</p>
   </div>
 </div>
 
@@ -40,7 +40,7 @@
 
     <section>
       <h2>The short version</h2>
-      <p>Yumloop is one person. There is no sign-up form, no email address and no password to invent, and nothing here is sold or handed to advertisers. Your game progress lives on your device, backed up to your own iCloud, Google account or Steam Cloud. A small Yumloop account keyed to your Game Center, Google Play Games or Steam identity keeps the shared leaderboards, and, with Sightline+ (or on Steam), a copy of your save so it can follow you between an iPhone, an Android phone and a Steam Deck. You never type anything into it: the name other players see is the one you already use on Game Center, Google Play Games or Steam, and you can delete the account at any time from inside the game. If you play Sightline's online Elimination mode, that name is shown to the other players in your match, and the match itself is forgotten minutes after it ends. A small amount of anonymous usage data tells me which parts of a game people actually play, and that's the extent of it.</p>
+      <p>Yumloop games are published by YUMLOOP GAMES LTD, a company registered in the United Kingdom and run by one person ("I", "me" and "Yumloop" below all mean the company). There is no sign-up form, no email address and no password to invent, and nothing here is sold or handed to advertisers. Your game progress lives on your device, backed up to your own iCloud, Google account or Steam Cloud. A small Yumloop account keyed to your Game Center, Google Play Games or Steam identity keeps the shared leaderboards, and, with Sightline+ (or on Steam), a copy of your save so it can follow you between an iPhone, an Android phone and a Steam Deck. You never type anything into it: the name other players see is the one you already use on Game Center, Google Play Games or Steam, and you can delete the account at any time from inside the game. If you play Sightline's online Elimination mode, that name is shown to the other players in your match, and the match itself is forgotten minutes after it ends. Anonymous play data, which helps me tune the puzzles, is described under <em>Play data</em> below; in versions with the play-data question it is off until you say yes. That's the extent of it. Sightline and this policy are in English only.</p>
     </section>
 
     <section>
@@ -51,9 +51,13 @@
     <section>
       <h2>What leaves your device</h2>
       <div class="rows">
-        <div>
-          <span class="lab">Usage analytics</span>
-          <p>Yumloop games send anonymous gameplay events, things like a level being started or finished, or a menu being opened, through <a href="https://telemetrydeck.com/privacy/" rel="noopener">TelemetryDeck</a>, a privacy-focused analytics service. The events are aggregated and are not tied to your name, email, or advertising identifier. I use them to see where players get stuck and which features get used. No advertising or cross-app tracking identifier is collected, and no App Tracking Transparency prompt is shown, because nothing here tracks you across other apps or websites.</p>
+        <div id="play-data">
+          <span class="lab">Play data (anonymous)</span>
+          <p><strong>The ask.</strong> In versions of Sightline with the play-data question, the game asks once, after your first cleared level, whether you want to share anonymous play data. Nothing is sent before you answer, and if you say no, nothing is ever sent. You can change your mind at any time in <strong>Settings → Privacy → Share anonymous play data</strong>. Earlier versions (up to and including 0.10.439) send the anonymous usage events below without asking.</p>
+          <p><strong>What is sent, if you say yes:</strong> game events (a level started, failed and the tile that ended it, cleared with its time, stars and deaths, or left; hints and Glossary used; lesson steps; Grand Levels, Daily and Time Challenge results; multiplayer mode, placement, lives and power-ups used; which settings you change, such as colour-blind or Vibrant mode; and roughly how long you played), basic device facts (phone, tablet, computer or Steam Deck, the operating system and its major version, the game version and your language), and a short record of each level (the level, whether it was won, failed or left, how long it took, and the tile that ended it).</p>
+          <p><strong>What makes it anonymous:</strong> play data never includes your name, your Yumloop account, your Steam, Game Center or Google ID, your email or your exact device model. It is grouped under a random number made on your device when you say yes, and it is not connected to your Yumloop account. Turning play data off deletes that number and throws away anything still waiting on your device; turning it on again starts a new one.</p>
+          <p><strong>Who handles it:</strong> the game events go to <a href="https://telemetrydeck.com/privacy/" rel="noopener">TelemetryDeck</a>, a privacy-focused analytics service that processes them only for me, hosts its servers in the European Union, never stores IP addresses, and hashes the random number again on its side. The level records are kept on my own account service at Cloudflare and deleted after 120 days.</p>
+          <p><strong>Never:</strong> play data is only used to find levels that are too hard, too easy or broken, and to improve the game. It is never used for advertising, never sold, and never combined with other data to identify you. No advertising or cross-app tracking identifier is collected, and no App Tracking Transparency prompt is shown, because nothing here tracks you across other apps or websites.</p>
         </div>
         <div>
           <span class="lab">Game Center and Google Play Games</span>
@@ -65,7 +69,7 @@
         </div>
         <div>
           <span class="lab">Multiplayer (Elimination)</span>
-          <p>Sightline's online mode runs each match on the same Yumloop account service. While you play, it receives your platform name, which kind of device you're on (iPhone or iPad, Android, or Steam), and your moves: the tiles you reveal, the boards you clear and the bomb that knocks you out, so it can keep every player's board in step and decide who wins. The other players in your match see your platform name, your device type, how far you've got and where you finished, and once you're out you can watch another player's board live, as they can watch yours. There is no text or voice chat. A private room is found by a short code you choose to share, and a room link opens a page on the same service that only shows that code. Everything about a match is deleted ten minutes after it ends, and a room invitation expires after ten minutes; no IP address is kept. Your results and win totals are kept with your account until you delete it.</p>
+          <p>Sightline's online mode runs each match on the same Yumloop account service. While you play, it receives your platform name, which kind of device you're on (iPhone or iPad, Android, or Steam), and your moves: the tiles you reveal, the boards you clear and the bomb that knocks you out, so it can keep every player's board in step and decide who wins. The other players in your match see your platform name, your device type, how far you've got and where you finished, and once you're out you can watch another player's board live, as they can watch yours. There is no text or voice chat. In <strong>Ranked</strong> play the service also keeps your rating and rank, and a record of each rated match (where you placed, how many players there were, and your rating before and after); other players see your rank. To stop players in the same household boosting each other's ratings, ranked matches compare the internet (IP) addresses the players connect from at the moment the match is scored; the addresses are used for that check and not stored. Modes such as Three Strikes and Elimination Derby (with its power-ups) are played on the same service. Players without the full game have a daily free limit on matches; to apply it, the service records which day you played. A private room is found by a short code you choose to share, and a room link opens a page on the same service that only shows that code. Everything about a match is deleted ten minutes after it ends, and a room invitation expires after ten minutes; no IP address is kept. Your results and win totals are kept with your account until you delete it.</p>
         </div>
         <div>
           <span class="lab">Reporting and blocking</span>
@@ -77,7 +81,7 @@
         </div>
         <div>
           <span class="lab">Purchases</span>
-          <p>Any in-app purchase is processed entirely by Apple or Google Play. I never see your card details, billing address, Apple ID or Google account. The store shares only whether a purchase was completed, which is what unlocks the content on your device.</p>
+          <p>Any in-app purchase is processed entirely by Apple or Google Play (and on Steam, the game is bought through Steam). I never see your card details, billing address, Apple ID or Google account. So that a purchase can unlock the full game on your own devices, the account service checks it with the store and keeps the store's purchase reference, the product and when it was checked, with your account (one purchase covers a small number of your own devices). Nothing else about the payment reaches me.</p>
         </div>
         <div>
           <span class="lab">Reminders</span>
@@ -88,8 +92,8 @@
           <p>Some screens load typefaces from Google Fonts, which means Google's servers see the request and the IP address it came from. No other information is sent, and I don't receive anything from it.</p>
         </div>
         <div>
-          <span class="lab">Feedback forms</span>
-          <p>If you follow an in-game feedback link, it opens a Google Form. Only what you choose to type into it reaches me, subject to <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
+          <span class="lab">Feedback and Discord</span>
+          <p>The in-game <strong>Send feedback</strong> button opens an email to me in your own mail app (see <em>Email</em> below). The <strong>Sightline Discord</strong> link opens Discord's own site or app; anything you post there is handled by Discord under <a href="https://discord.com/privacy" rel="noopener">Discord's privacy policy</a>.</p>
         </div>
         <div>
           <span class="lab">Email</span>
@@ -105,7 +109,7 @@
         </div>
         <div>
           <span class="lab">Steam</span>
-          <p>On Steam, friends, multiplayer invitations, leaderboards, achievements and the cloud backup of your save are handled by Valve under <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Steam's privacy policy</a>; the Steam version (Windows, Mac and Steam Deck) sends the same anonymous usage events as the iPhone version to TelemetryDeck, tagged with the platform they came from. The only identifier is a one-way hash of your Steam ID, so the same person on a Steam Deck and a PC counts once and the hash can never be turned back into an ID.</p>
+          <p>On Steam, friends, multiplayer invitations, Steam leaderboards, achievements and the cloud backup of your save are handled by Valve under <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Steam's privacy policy</a>. The game reads your Steam friends list through Steam only to invite friends and show which of them play (see <em>Friends</em> above), and posts your scores to Steam's own leaderboards. Play data from the Steam version (Windows, Mac and Steam Deck) works as described under <a href="#play-data">Play data</a>. The Sightline demo on Steam works the same way as the full game, with its own small save for progress you can carry into the full game.</p>
         </div>
       </div>
     </section>
@@ -128,7 +132,7 @@
 
     <section>
       <h2>Children</h2>
-      <p>Yumloop games are not directed at children under 13, and I don't knowingly collect personal information from them. There is nothing in a Yumloop game that asks a player for personal information at all, and online play has no chat: other players only ever see your platform name, filtered as described above. If you believe a child has sent me something through email or a feedback form, write to me and I'll delete it.</p>
+      <p>Sightline is suitable for all ages (rated 4+ on the App Store and PEGI 3). I don't knowingly collect personal information from children, and there is nothing in a Yumloop game that asks any player for personal information at all. Play data uses high-privacy defaults: it is off unless someone switches it on, and even then it is anonymous and contains nothing that identifies a child. The game asks no one their age and has no age gate, and online play has no chat: other players only ever see your platform name, filtered as described above. A parent can delete a child's account from <strong>Settings → Account → Delete account</strong> (see <a href="#delete-account">Deleting your account</a>), turn play data off in <strong>Settings → Privacy</strong>, or write to me and I'll delete anything I hold.</p>
     </section>
 
     <section>
@@ -137,19 +141,19 @@
         <li><strong>Delete everything held on your device</strong> by deleting the app.</li>
         <li><strong>Delete your Yumloop account</strong> from <strong>Settings → Account → Delete account</strong> inside the game; the service forgets you at once. See <a href="#delete-account">Deleting your account</a>.</li>
         <li><strong>Stay out of Game Center or Google Play Games</strong> by declining the sign-in prompt, or signing out in your phone's settings.</li>
-        <li><strong>Ask about analytics.</strong> The usage events are anonymous and aggregated, so there is no per-person record for me to look up or delete. But if you have a question about what is collected, ask and I'll answer honestly.</li>
+        <li><strong>Turn play data off</strong> in <strong>Settings → Privacy → Share anonymous play data</strong>. From that moment nothing more is sent and anything waiting on your device is deleted. Play data already sent can't be connected to you, so there is nothing to look up or delete by your name or account; if you have a question about what is collected, ask and I'll answer honestly.</li>
         <li><strong>Ask me to delete an email thread</strong> and I will.</li>
       </ul>
-      <p>If you're in the EU or UK, the lawful basis for the anonymous usage analytics is legitimate interest in understanding how the games are played; for email, it's answering the message you sent me.</p>
+      <p>If you're in the EU or UK, the lawful basis for play data is your consent (in versions that ask; in earlier versions, legitimate interest in understanding how the games are played); for running your account, leaderboards and multiplayer it's providing the game you asked for; for email, it's answering the message you sent me. Depending on where you live (for example the EU, UK or California) you may have further rights, including to access, correct or object, or to complain to your data protection authority. Write to <a href="mailto:yoni@yumloop.net?subject=Privacy%20question">yoni@yumloop.net</a> or see the <a href="/support.html">support page</a> and I'll help.</p>
     </section>
 
     <section id="delete-account">
       <h2>Deleting your account</h2>
       <p>This covers Sightline on iPhone, iPad, Android and Steam, published by Yumloop.</p>
       <p><strong>In the game:</strong> open <strong>Settings → Account → Delete account</strong> and confirm. It takes effect at once, on every device linked to that account.</p>
-      <p><strong>Deleted immediately:</strong> your save and any archived save, your leaderboard times and totals, your platform name, multiplayer results, friends, friend codes and friend notes, link codes and link requests, reports you made or that were made about you, test-version move recordings linked to your account or device, and the link between your Game Center, Google Play Games or Steam identity and the account.</p>
+      <p><strong>Deleted immediately:</strong> your save and any archived save, your leaderboard times and totals, your platform name, multiplayer results, friends, friend codes and friend notes, link codes and link requests, reports you made or that were made about you, ranked ratings and rated-match records, test-version move recordings linked to your account or device, purchase checks, and the link between your Game Center, Google Play Games or Steam identity and the account.</p>
       <p><strong>Kept for 30 days:</strong> a one-way hash of your platform identity, so a deleted account can't be revived by mistake or misused straight away. It cannot be turned back into your ID and holds nothing else. After 30 days it is deleted too.</p>
-      <p><strong>Not held by Yumloop:</strong> your iCloud, Google or Steam Cloud backup of your progress (delete the app or manage it in your device or Steam settings), Game Center and Google Play Games scores (managed by Apple and Google), and the anonymous usage analytics, which aren't tied to you.</p>
+      <p><strong>Not held by Yumloop:</strong> your iCloud, Google or Steam Cloud backup of your progress (delete the app or manage it in your device or Steam settings), Game Center and Google Play Games scores (managed by Apple and Google), and anonymous play data, which isn't tied to you (its level records are deleted after 120 days).</p>
       <p><strong>Can't open the game?</strong> Email <a href="mailto:yoni@yumloop.net?subject=Delete%20my%20Sightline%20account">yoni@yumloop.net</a> with the subject <em>Delete my Sightline account</em> and your Game Center, Google Play Games or Steam name. I'll delete the account and confirm by reply, within 30 days and usually within a couple of days.</p>
     </section>
 
@@ -161,6 +165,7 @@
     <div class="mail">
       <span class="lab">Questions</span>
       <a href="mailto:yoni@yumloop.net?subject=Privacy%20question">yoni@yumloop.net</a>
+      <p>YUMLOOP GAMES LTD, United Kingdom · <a href="/support.html">Support</a></p>
     </div>
 
     </div>
