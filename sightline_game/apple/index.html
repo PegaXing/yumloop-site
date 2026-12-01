@@ -39,26 +39,23 @@
   .btn svg{width:18px; height:18px; flex:none}
   .actions{display:flex; flex-wrap:wrap; gap:12px}
 
-  /* ---- top bar ---- */
-  .top{position:absolute; inset:0 0 auto 0; z-index:5; padding:clamp(14px,2.4vw,26px) 0}
+  /* ---- top: same dark band as the device section; the trailer is a framed panel, not a background ---- */
+  .top{background:var(--ink); padding:clamp(14px,2.4vw,26px) 0 0}
   .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px}
   .top img{width:min(78px,20vw); height:auto}
-  .top .btn{padding:10px 14px; font-size:11px; border-width:1.5px; background:rgba(6,6,43,.35); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
-
-  /* ---- hero: the trailer, full bleed ---- */
-  .hero{position:relative; background:var(--ink); overflow:hidden}
-  .hero video{width:100%; height:min(92svh, 56.25vw); min-height:420px; object-fit:cover}
-  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,6,43,.88) 0%, rgba(6,6,43,.6) 38%, rgba(6,6,43,0) 66%), linear-gradient(180deg, rgba(6,6,43,.5) 0%, rgba(6,6,43,0) 22%, rgba(6,6,43,0) 55%, rgba(6,6,43,.8) 100%); pointer-events:none}
-  .hero h1, .hero p.sub{text-shadow:0 2px 18px rgba(6,6,43,.6)}
-  .hero .copy{position:absolute; z-index:2; left:0; right:0; bottom:clamp(26px,5vw,64px)}
-  .hero .copy .kicker{display:inline-block; background:var(--red); color:#fff; opacity:1; padding:6px 10px; margin-bottom:16px}
-  .hero h1 .hl{color:var(--gold)}
-  .hero p.sub{margin:16px 0 24px; max-width:44ch}
-  @media (max-width:760px){
-    .hero video{height:auto; min-height:0; aspect-ratio:16/9}
-    .hero::after{background:linear-gradient(180deg, rgba(6,6,43,.5) 0%, rgba(6,6,43,0) 30%)}
-    .hero .copy{position:relative; bottom:auto; background:var(--ink); padding:22px 0 40px}
-  }
+  .top .btn{padding:10px 14px; font-size:11px; border-width:1.5px}
+  .hero{background:var(--ink); padding:clamp(28px,4vw,60px) 0 clamp(56px,7vw,110px)}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr); gap:clamp(26px,4vw,64px); align-items:center}
+  .hero .kicker{display:inline-block; background:var(--red); color:#fff; opacity:1; padding:6px 10px; margin-bottom:18px}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--electric),var(--purple) 35%,var(--orange) 68%,var(--red)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.sub{margin:18px 0 26px; max-width:44ch}
+  .trailer{margin:0; position:relative}
+  .trailer .frame{border-radius:clamp(14px,1.6vw,22px); overflow:hidden; border:3px solid #fff; box-shadow:10px 10px 0 var(--electric); background:#000}
+  .trailer video{width:100%; aspect-ratio:16/9; height:auto; object-fit:cover}
+  .trailer figcaption{margin-top:16px; padding-top:12px; border-top:4px solid var(--gold); font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.8}
+  .swatches{display:flex; gap:8px; margin-top:28px}
+  .swatches i{display:block; width:28px; height:28px; border:2px solid #fff; background:var(--c)}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .trailer{order:-1} }
 
   /* ---- the rule: App Store screenshots strip ---- */
   .rule{background:var(--pink); color:var(--ink)}
@@ -121,12 +118,12 @@
   .big{background:var(--purple)}
   .duo2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,26px); margin-top:clamp(26px,3.4vw,44px)}
   .wide{margin:0; background:var(--ink); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink)}
-  .wide video, .wide img{width:100%; height:auto; aspect-ratio:2/1; object-fit:cover}
+  .wide video, .wide img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover}
   .wide figcaption{padding:16px 18px 20px}
   .wide figcaption p{font-size:14.5px; opacity:.88}
   .wide .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px}
   .stills{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,18px); margin-top:clamp(14px,2vw,26px)}
-  .stills img{width:100%; height:auto; aspect-ratio:1600/818; object-fit:cover; border:3px solid var(--ink)}
+  .stills img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border:3px solid var(--ink)}
   @media (max-width:860px){ .duo2{grid-template-columns:1fr} .stills{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
   /* ---- quality + long run: colour cards ---- */
@@ -172,18 +169,22 @@
   </div>
 </header>
 
-<section class="hero" aria-label="Sightline trailer">
-  <video src="media/trailer.mp4" poster="media/trailer.jpg" muted autoplay loop playsinline preload="auto" aria-label="Sightline trailer, silent"></video>
-  <div class="copy">
-    <div class="wrap">
+<section class="hero" aria-label="Sightline">
+  <div class="wrap hero-grid">
+    <div>
       <span class="kicker">Now in TestFlight · Preview for Apple</span>
       <h1>One rule.<br><span class="hl">Every Apple screen.</span></h1>
-      <p class="sub">Every clue counts the bombs it can see, in straight lines across the board. Follow the sightlines, find every safe tile. No guessing, no luck.</p>
+      <p class="sub">Every clue counts the bombs it can see, in straight lines across the board. Follow the sightlines, find every safe tile. No guessing, no luck. Built for iPhone, iPad and iPhone Duo.</p>
       <div class="actions">
         <a class="btn tf" href="https://testflight.apple.com/join/9zAZfUp3"><svg><use href="#tf"/></svg>Play on TestFlight</a>
         <a class="btn" href="#screens">See it on each device</a>
       </div>
+      <div class="swatches" aria-hidden="true"><i style="--c:var(--electric)"></i><i style="--c:var(--purple)"></i><i style="--c:var(--red)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i><i style="--c:var(--gold)"></i></div>
     </div>
+    <figure class="trailer">
+      <div class="frame"><video src="media/trailer.mp4" poster="media/trailer.jpg" muted autoplay loop playsinline preload="auto" aria-label="Sightline trailer, silent"></video></div>
+      <figcaption>Trailer · real gameplay · silent</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -233,12 +234,12 @@
     <h2>One idea that keeps twisting into something new.</h2>
     <p class="sub">Each new mechanic arrives with a short hands-on lesson, then a run of levels built around it.</p>
     <div class="tiles">
-      <figure class="tile"><div class="clip"><video src="media/walls.mp4" poster="media/walls.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline stopping at a wall"></video></div><div class="b"><div class="k">Level 5</div><h3>Walls</h3><p>Sightlines stop dead at a wall and cannot see past it.</p></div></figure>
-      <figure class="tile"><div class="clip"><video src="media/channels.mp4" poster="media/channels.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline passing along a channel"></video></div><div class="b"><div class="k">Level 9</div><h3>Channels</h3><p>Sight passes through the way the arrows point, and is blocked across them.</p></div></figure>
-      <figure class="tile"><div class="clip"><video src="media/purple.mp4" poster="media/purple.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A purple tile counting its neighbours"></video></div><div class="b"><div class="k">Level 12</div><h3>Purple tiles</h3><p>Count the bombs in the eight tiles around them and ignore sightlines entirely.</p></div></figure>
-      <figure class="tile"><div class="clip"><video src="media/mirrors.mp4" poster="media/mirrors.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline bent by a mirror"></video></div><div class="b"><div class="k">Level 25</div><h3>Mirrors</h3><p>A slanted mirror bends a sightline 90°. Several can curve one line around the board.</p></div></figure>
-      <figure class="tile"><div class="clip"><video src="media/oneway.mp4" poster="media/oneway.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A one-way arrow letting sight pass one way"></video></div><div class="b"><div class="k">Level 50</div><h3>One-way arrows</h3><p>Sight passes only the way the arrow points. Every other direction is blocked.</p></div></figure>
-      <figure class="tile"><div class="clip"><video src="media/portals.mp4" poster="media/portals.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline entering one portal and leaving the other"></video></div><div class="b"><div class="k">Level 75</div><h3>Portals</h3><p>A sightline entering one exits the other, reaching bombs a straight line never could.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/walls.mp4" poster="media/walls.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline stopping at a wall"></video></div><div class="b"><div class="k">Level 6</div><h3>Walls</h3><p>Sightlines stop dead at a wall and cannot see past it.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/channels.mp4" poster="media/channels.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline passing along a channel"></video></div><div class="b"><div class="k">Level 10</div><h3>Channels</h3><p>Sight passes through the way the arrows point, and is blocked across them.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/purple.mp4" poster="media/purple.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A purple tile counting its neighbours"></video></div><div class="b"><div class="k">Level 13</div><h3>Purple tiles</h3><p>Count the bombs in the eight tiles around them and ignore sightlines entirely.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/mirrors.mp4" poster="media/mirrors.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline bent by a mirror"></video></div><div class="b"><div class="k">Level 46</div><h3>Mirrors</h3><p>A slanted mirror bends a sightline 90°. Several can curve one line around the board.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/oneway.mp4" poster="media/oneway.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A one-way arrow letting sight pass one way"></video></div><div class="b"><div class="k">Level 51</div><h3>One-way arrows</h3><p>Sight passes only the way the arrow points. Every other direction is blocked.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/portals.mp4" poster="media/portals.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline entering one portal and leaving the other"></video></div><div class="b"><div class="k">Level 83</div><h3>Portals</h3><p>A sightline entering one exits the other, reaching bombs a straight line never could.</p></div></figure>
     </div>
   </div>
 </section>
@@ -256,8 +257,8 @@
     <div class="stills">
       <img src="media/still-grand-163.jpg" alt="Grand Level 163" loading="lazy" width="1600" height="818">
       <img src="media/still-grand-300.jpg" alt="Grand Level 300, drawn as the number 300" loading="lazy" width="1600" height="818">
-      <img src="media/still-mp-match.jpg" alt="A live multiplayer match with players being knocked out" loading="lazy" width="1600" height="818">
-      <img src="media/still-mp-win.jpg" alt="Multiplayer results: You win" loading="lazy" width="1600" height="818">
+      <img src="media/still-mp-match.jpg" alt="A live multiplayer match with players being knocked out" loading="lazy" width="1200" height="900">
+      <img src="media/still-mp-win.jpg" alt="Multiplayer results: You win" loading="lazy" width="1200" height="900">
     </div>
   </div>
 </section>
