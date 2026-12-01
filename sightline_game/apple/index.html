@@ -239,7 +239,7 @@
   .vb:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
   .vb svg{width:16px; height:16px; fill:currentColor; flex:none}
   .vb .on{display:none} .vb[aria-pressed="true"] .on{display:inline} .vb[aria-pressed="true"] .off{display:none}
-  .fall{position:fixed; inset:0; z-index:30; pointer-events:none; overflow:hidden}
+  .fall{position:absolute; left:0; top:0; width:100%; z-index:30; pointer-events:none; overflow:hidden}
   .sl-t{position:absolute; left:0; top:0; --bw:3px; will-change:transform; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); transition:opacity .6s ease}
   .sl-t.safe{background:#f4f0e6; box-shadow:inset 0 0 0 var(--bw,3px) #000}
   .sl-t.occ{background:#2a2622; box-shadow:inset 0 0 0 var(--bw,3px) #000}
@@ -249,6 +249,8 @@
   .sl-t .clue .u{top:8%; left:50%; transform:translateX(-50%)} .sl-t .clue .d{bottom:8%; left:50%; transform:translateX(-50%)}
   .sl-t .clue .l{left:10%; top:50%; transform:translateY(-50%)} .sl-t .clue .r{right:10%; top:50%; transform:translateY(-50%)}
   .sl-t .n1{color:#000000} .sl-t .n2{color:#0eb14a} .sl-t .n3{color:#7d2bd6} .sl-t .n4{color:#ff9500}
+  /* the game's own arrow cursor (Sightline desktop build), on mouse devices only; links and buttons keep the hand */
+  @media (hover:hover) and (pointer:fine){ html, body, body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='34' viewBox='-3 -3 22 29'%3E%3Cpath d='M2.5 2.5 L2.5 20 L7.1 15.9 L10.9 24.1 L14.4 22.5 L10.6 14.4 L16.1 14.4 Z' fill='%23000' fill-opacity='.9'/%3E%3Cpath d='M0 0 L0 17.5 L4.6 13.4 L8.4 21.6 L11.9 20 L8.1 11.9 L13.6 11.9 Z' fill='%23fff' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, default} a, a *, button, button *, .btn, .btn *, .vb, .vb *{cursor:pointer} }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} *,*::before,*::after{animation:none !important; transition:none !important} html.js .rv{opacity:1; transform:none} html.js .shots .fl{transform:none} .fall{display:none} }
 </style>
 </head>
@@ -359,8 +361,8 @@
     </div>
     <div class="stills">
       <img class="g" src="media/still-grand-163.jpg" alt="Grand Level 163" loading="lazy" width="1600" height="818">
-      <img class="g" src="media/still-grand-300.jpg" alt="Grand Level 300, drawn as the number 300" loading="lazy" width="1600" height="818">
-      <img src="media/still-mp-match.jpg" alt="A live multiplayer match with players being knocked out" loading="lazy" width="1200" height="900">
+      <img class="g" src="media/still-grand-190.jpg" alt="Grand Level 190" loading="lazy" width="1600" height="818">
+      <img src="media/still-mp-ranked.jpg" alt="A Ranked Elimination match, in first place with players knocked out" loading="lazy" width="1200" height="900">
       <img src="media/still-mp-win.jpg" alt="Multiplayer results: You win" loading="lazy" width="1200" height="900">
     </div>
   </div>
@@ -486,11 +488,60 @@ if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.requestAnimationFrame) return;
   var layer = document.createElement('div'); layer.className = 'fall'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
-  var SEL = '.hero h1, .hero .sub, .hero .btn, .hero .kicker, .trailer .float, .vb, .ticker, .band h2, .band .kicker, .shots .fl, .lineup .dev, .lineup figcaption, .tile, .wide, .stills img, .card, table.facts, .lockup, .close .btn';
-  var rects = [], tiles = [], last = 0, nextSpawn = 1800, W = innerWidth, H = innerHeight;
-  function measure(){ W = innerWidth; H = innerHeight; var y = scrollY; rects = [].map.call(document.querySelectorAll(SEL), function(e){ var r = e.getBoundingClientRect(); return [r.left, r.top + y, r.right, r.bottom + y]; }).filter(function(r){ return r[2] - r[0] > 8 && r[3] - r[1] > 8; }); }
+  var SEL = '.hero h1, .hero .sub, .hero .btn, .hero .kicker, .vb, .ticker, .band h2, .band .kicker, .shots .fl, .lineup .dev, .lineup figcaption, .tile, .wide, .stills img, .card, table.facts, .lockup, .close .btn';
+  var rects = [], tiles = [], last = 0, nextSpawn = 1800, W = innerWidth, H = innerHeight, tick = document.querySelector('.ticker'), tickRun = tick && tick.querySelector('.run'), belt = null, beltV = 0;
+  function measure(){ W = innerWidth; H = innerHeight; var y = scrollY; rects = [].map.call(document.querySelectorAll(SEL), function(e){ var r = e.getBoundingClientRect(); var o = [r.left, r.top + y, r.right, r.bottom + y]; if (e === tick) belt = o; return o; }).filter(function(r){ return r[2] - r[0] > 8 && r[3] - r[1] > 8; });
+    layer.style.height = document.documentElement.scrollHeight + 'px'; beltV = tickRun ? -(tickRun.scrollWidth / 2) / 40 : 0; }
   measure(); setInterval(measure, 700); addEventListener('resize', measure); addEventListener('load', measure);
   var small = function(){ return W < 700; };
+  var stg = document.querySelector('.stage'), tlt = stg && stg.querySelector('.tilt'), flt = stg && stg.querySelector('.float'), tab = stg && stg.querySelector('.tablet'), frt = stg && stg.querySelector('.tablet .front'), poly = null, prev = null;
+  function mat(e){ var t = getComputedStyle(e).transform; return t && t !== 'none' ? new DOMMatrix(t) : new DOMMatrix(); }
+  function tabletPoly(){
+    if (!frt) return null;
+    var sr = stg.getBoundingClientRect(); if (sr.bottom < -80 || sr.top > H + 80) return null;
+    var pz = parseFloat(getComputedStyle(stg).perspective) || 1800, ox = stg.clientWidth / 2, oy = stg.clientHeight / 2;
+    var M = new DOMMatrix();
+    function at(e){ var x = 0, y = 0; while (e && e !== stg) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; }
+    [tlt, flt, tab].forEach(function(e){ var o = at(e), cx = o[0] + e.offsetWidth / 2, cy = o[1] + e.offsetHeight / 2; M = M.translate(cx, cy).multiply(mat(e)).translate(-cx, -cy); });
+    var fo = at(frt), fx = fo[0], fy = fo[1], fw = frt.offsetWidth, fh = frt.offsetHeight;
+    return [[fx, fy], [fx + fw, fy], [fx + fw, fy + fh], [fx, fy + fh]].map(function(c){
+      var q = M.transformPoint(new DOMPoint(c[0], c[1], 0, 1)), x = q.x / q.w, y = q.y / q.w, z = q.z / q.w, k = pz / Math.max(1, pz - z);
+      return [sr.left + ox + (x - ox) * k, sr.top + oy + (y - oy) * k + scrollY];
+    });
+  }
+  function hitPoly(p, dt){
+    var P = poly, n = P.length, area = 0, i, A, B;
+    for (i = 0; i < n; i++) { A = P[i]; B = P[(i + 1) % n]; area += A[0] * B[1] - B[0] * A[1]; }
+    var sgn = area > 0 ? 1 : -1, best = null, inside = true, maxd = -1e9, me = 0;
+    for (i = 0; i < n; i++) {
+      A = P[i]; B = P[(i + 1) % n];
+      var ex = B[0] - A[0], ey = B[1] - A[1], L = Math.sqrt(ex * ex + ey * ey) || 1, nx = sgn * ey / L, ny = -sgn * ex / L, dist = (p.x - A[0]) * nx + (p.y - A[1]) * ny;
+      if (dist > 0) inside = false;
+      if (dist > maxd) { maxd = dist; me = i; }
+      var u = Math.max(0, Math.min(1, ((p.x - A[0]) * ex + (p.y - A[1]) * ey) / (L * L))), cx = A[0] + ex * u, cy = A[1] + ey * u, dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy);
+      if (!best || d < best.d) best = { d: d, i: i, u: u, nx: d ? dx / d : nx, ny: d ? dy / d : ny };
+    }
+    var c;
+    if (inside) { A = P[me]; B = P[(me + 1) % n]; var Lx = B[0] - A[0], Ly = B[1] - A[1], LL = Math.sqrt(Lx * Lx + Ly * Ly) || 1; c = { i: me, nx: sgn * Ly / LL, ny: -sgn * Lx / LL, pen: p.R - maxd, u: Math.max(0, Math.min(1, ((p.x - A[0]) * Lx + (p.y - A[1]) * Ly) / (LL * LL))) }; }
+    else { if (best.d >= p.R) return; c = { i: best.i, nx: best.nx, ny: best.ny, pen: p.R - best.d, u: best.u }; }
+    p.x += c.nx * c.pen; p.y += c.ny * c.pen;
+    var svx = 0, svy = 0;
+    if (prev && dt > 0) {
+      var a1 = c.i, b1 = (c.i + 1) % n;
+      svx = ((1 - c.u) * (P[a1][0] - prev[a1][0]) + c.u * (P[b1][0] - prev[b1][0])) / dt;
+      svy = ((1 - c.u) * (P[a1][1] - prev[a1][1]) + c.u * (P[b1][1] - prev[b1][1])) / dt;
+      var sv = Math.sqrt(svx * svx + svy * svy); if (sv > 900) { svx *= 900 / sv; svy *= 900 / sv; }
+    }
+    var rx = p.vx - svx, ry = p.vy - svy, vn = rx * c.nx + ry * c.ny;
+    if (vn >= 0) return;
+    var tx = -c.ny, ty = c.nx, vt = rx * tx + ry * ty, e = vn > -140 ? 0 : .42, jn = -(1 + e) * vn, f = Math.min(Math.abs(vt), .45 * jn) * (vt > 0 ? 1 : -1);
+    rx += jn * c.nx - f * tx; ry += jn * c.ny - f * ty;
+    p.vx = rx + svx; p.vy = ry + svy;
+    if (c.ny < -.5 && vn > -160) {
+      var sa = Math.atan2(ty, tx), ta = sa + Math.round((p.a - sa) / 1.5708) * 1.5708;
+      p.a += (ta - p.a) * Math.min(1, 12 * dt); p.av *= .6;
+    } else p.av = p.av * .5 + vt / p.R * .3;
+  }
   function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
   function spawn(){
     var S = Math.round(Math.max(28, Math.min(42, W * .028))), el = document.createElement('div');
@@ -502,21 +553,22 @@ if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(
       el.innerHTML = '<div class="clue" style="font-size:' + Math.round(S * .36) + 'px">' + h + '</div>';
     }
     el.style.width = el.style.height = S + 'px'; layer.appendChild(el);
-    tiles.push({ el: el, S: S, R: S * .56, x: S + Math.random() * (W - 2 * S), y: -S, vx: (Math.random() - .5) * 120, vy: 40 + Math.random() * 80, a: Math.random() * 6.28, av: (Math.random() - .5) * 3, age: 0, out: false });
+    tiles.push({ el: el, S: S, R: S * .56, x: S + Math.random() * (W - 2 * S), y: scrollY - S, vx: (Math.random() - .5) * 120, vy: 40 + Math.random() * 80, a: Math.random() * 6.28, av: (Math.random() - .5) * 3, age: 0, out: false });
   }
   function step(t){
     var dt = Math.min(.033, (t - (last || t)) / 1000); last = t;
     if (document.hidden) { requestAnimationFrame(step); return; }
     nextSpawn -= dt * 1000;
-    if (nextSpawn <= 0) { if (tiles.length < (small() ? 3 : 6)) spawn(); nextSpawn = (small() ? 3800 : 2600) + Math.random() * 1800; }
+    if (nextSpawn <= 0) { if (tiles.length < (small() ? 3 : 6) && (!belt || belt[3] > scrollY)) spawn(); nextSpawn = (small() ? 3800 : 2600) + Math.random() * 1800; }
     var sy = scrollY, i, j, k;
+    poly = tabletPoly();
     for (i = 0; i < tiles.length; i++) {
       var p = tiles[i];
-      p.age += dt; p.vy += 1500 * dt; p.vx *= .999; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.av * dt; p.av *= .995;
-      if (p.x < p.R) { p.x = p.R; p.vx = Math.abs(p.vx) * .5; } else if (p.x > W - p.R) { p.x = W - p.R; p.vx = -Math.abs(p.vx) * .5; }
+      p.age += dt; var onBelt = false; p.vy += 1500 * dt; p.vx *= .999; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.av * dt; p.av *= .995;
+      if (p.x < p.R && !p.belt) { p.x = p.R; p.vx = Math.abs(p.vx) * .5; } else if (p.x > W - p.R) { p.x = W - p.R; p.vx = -Math.abs(p.vx) * .5; }
       for (k = 0; k < rects.length; k++) {
-        var r = rects[k], t0 = r[1] - sy, b0 = r[3] - sy;
-        if (b0 < -60 || t0 > H + 60 || p.x + p.R < r[0] || p.x - p.R > r[2] || p.y + p.R < t0 || p.y - p.R > b0) continue;
+        var r = rects[k], t0 = r[1], b0 = r[3];
+        if (b0 < sy - 60 || t0 > sy + H + 60 || p.x + p.R < r[0] || p.x - p.R > r[2] || p.y + p.R < t0 || p.y - p.R > b0) continue;
         var cx = Math.max(r[0], Math.min(p.x, r[2])), cy = Math.max(t0, Math.min(p.y, b0)), dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy), nx, ny;
         if (d === 0) { nx = 0; ny = -1; p.y = t0 - p.R; }
         else { if (d >= p.R) continue; nx = dx / d; ny = dy / d; p.x += nx * (p.R - d); p.y += ny * (p.R - d); }
@@ -527,10 +579,13 @@ if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(
           p.vx -= .08 * vt * tx; p.vy -= .08 * vt * ty;
           if (ny < -.5 && vn > -160) {
             var ta = Math.round(p.a / 1.5708) * 1.5708; p.a += (ta - p.a) * Math.min(1, 12 * dt); p.av *= .6;
-            var sg = p.x < (r[0] + r[2]) / 2 ? -1 : 1; if (Math.abs(p.vx) < 90) p.vx += sg * 260 * dt;
+            if (r === belt) { onBelt = true; p.vx += (beltV - p.vx) * Math.min(1, 10 * dt); }
+            else { var sg = p.x < (r[0] + r[2]) / 2 ? -1 : 1; if (Math.abs(p.vx) < 90) p.vx += sg * 260 * dt; }
           } else p.av = p.av * .5 + vt / p.R * .3;
         }
       }
+      p.belt = onBelt || (p.belt && p.x < p.R + 2);
+      if (poly) hitPoly(p, dt);
       for (j = i + 1; j < tiles.length; j++) {
         var q = tiles[j], ex = q.x - p.x, ey = q.y - p.y, dd = Math.sqrt(ex * ex + ey * ey), m = p.R + q.R;
         if (dd > 0 && dd < m) {
@@ -540,10 +595,11 @@ if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(
         }
       }
       var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy); if (sp > 1600) { p.vx *= 1600 / sp; p.vy *= 1600 / sp; }
-      if (!p.out && (p.age > 16 || p.y < -4 * p.S)) { p.out = true; p.el.style.opacity = 0; setTimeout(function(e){ return function(){ e.remove(); }; }(p.el), 700); }
+      if (!p.out && (p.age > 16 || p.y - sy < -4 * p.S || p.x < -p.S)) { p.out = true; p.el.style.opacity = 0; setTimeout(function(e){ return function(){ e.remove(); }; }(p.el), 700); }
       p.el.style.transform = 'translate3d(' + (p.x - p.S / 2).toFixed(1) + 'px,' + (p.y - p.S / 2).toFixed(1) + 'px,0) rotate(' + p.a.toFixed(3) + 'rad)';
     }
-    tiles = tiles.filter(function(p){ if (p.y - p.S > H + 20) { p.el.remove(); return false; } return !(p.out && p.age > 16.8) || (p.el.remove(), false); });
+    prev = poly;
+    tiles = tiles.filter(function(p){ if (p.y - p.S > sy + H + 20 || p.x < -2 * p.S) { p.el.remove(); return false; } return !(p.out && p.age > 16.8) || (p.el.remove(), false); });
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
