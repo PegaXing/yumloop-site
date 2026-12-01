@@ -44,15 +44,89 @@
   .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px}
   .top img{width:min(78px,20vw); height:auto}
   .top .btn{padding:10px 14px; font-size:11px; border-width:1.5px}
-  .hero{background:var(--ink); padding:clamp(28px,4vw,60px) 0 clamp(56px,7vw,110px)}
-  .hero-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr); gap:clamp(26px,4vw,64px); align-items:center}
+  .hero{background:var(--ink); padding:clamp(28px,4vw,60px) 0 clamp(64px,8vw,120px); position:relative; overflow:hidden; isolation:isolate}
+  .hero::before{content:""; position:absolute; inset:0; z-index:-1; opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+    background-size:56px 56px; -webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 45%,#000 20%,transparent 75%); mask-image:radial-gradient(ellipse 70% 70% at 70% 45%,#000 20%,transparent 75%)}
+  .glow{position:absolute; z-index:-1; border-radius:50%; filter:blur(70px); opacity:.55; pointer-events:none; animation:drift 14s ease-in-out infinite alternate}
+  .glow.g1{width:46vw; height:46vw; max-width:640px; max-height:640px; right:-6vw; top:-10%; background:var(--electric)}
+  .glow.g2{width:30vw; height:30vw; max-width:420px; max-height:420px; right:22%; bottom:-14%; background:var(--purple); animation-duration:11s; animation-direction:alternate-reverse}
+  .glow.g3{width:22vw; height:22vw; max-width:300px; max-height:300px; right:2%; bottom:4%; background:var(--orange); opacity:.35; animation-duration:9s}
+  @keyframes drift{to{transform:translate(-4vw,3vw) scale(1.12)}}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr); gap:clamp(26px,4vw,64px); align-items:center}
   .hero .kicker{display:inline-block; background:var(--red); color:#fff; opacity:1; padding:6px 10px; margin-bottom:18px}
-  .hero h1 .hl{background:linear-gradient(90deg,var(--electric),var(--purple) 35%,var(--orange) 68%,var(--red)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--electric),var(--purple) 25%,var(--orange) 50%,var(--red) 70%,var(--purple) 85%,var(--electric)); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 8s linear infinite}
+  @keyframes sheen{to{background-position:-200% 0}}
   .hero p.sub{margin:18px 0 26px; max-width:44ch}
+
+  /* hero tablet: a generic tablet with no Apple product details, not an Apple bezel (Apple's bezels may not be spun or tilted; the official ones below stay as supplied) */
   .trailer{margin:0; position:relative}
-  .trailer .frame{border-radius:clamp(14px,1.6vw,22px); overflow:hidden; border:3px solid #fff; box-shadow:10px 10px 0 var(--electric); background:#000}
-  .trailer video{width:100%; aspect-ratio:16/9; height:auto; object-fit:cover}
-  .trailer figcaption{margin-top:16px; padding-top:12px; border-top:4px solid var(--gold); font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.8}
+  .stage{perspective:1800px; position:relative; padding:5% 4% 10%}
+  .tilt{transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.7,.2,1); transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .float{transform-style:preserve-3d; animation:bob 6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .tablet{position:relative; transform-style:preserve-3d; --r:clamp(16px,2.2vw,30px)}
+  .tablet .face{border-radius:var(--r); -webkit-backface-visibility:hidden; backface-visibility:hidden}
+  .tablet .front{position:relative; padding:clamp(9px,1.4vw,18px); background:linear-gradient(145deg,#2b2d3a,#0b0c12 55%,#1d1f29); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2), inset 0 0 0 4px #000, 0 30px 60px -20px rgba(0,0,0,.6)}
+  .tablet .front{transform-style:preserve-3d}
+  .tablet .front video, .tablet .front::after{-webkit-backface-visibility:hidden; backface-visibility:hidden}
+  .tablet .front video{width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; border-radius:calc(var(--r) * .38); background:#000}
+  .tablet .front::after{content:""; position:absolute; inset:0; border-radius:var(--r); pointer-events:none; background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%)}
+  .tablet .slab{position:absolute; inset:0; border-radius:var(--r); background:#3a3d4c}
+  .tablet .slab:nth-child(1){transform:translateZ(-2px)} .tablet .slab:nth-child(2){transform:translateZ(-4px); background:#50546a}
+  .tablet .slab:nth-child(3){transform:translateZ(-6px); background:#50546a} .tablet .slab:nth-child(4){transform:translateZ(-8px)}
+  .tablet .back{position:absolute; inset:0; transform:translateZ(-10px) rotateY(180deg); display:grid; place-items:center; overflow:hidden;
+    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 45%),linear-gradient(135deg,var(--electric),var(--purple) 50%,var(--orange))}
+  .tablet .back span{font-family:'Nunito Sans',Archivo,sans-serif; font-size:clamp(18px,2.6vw,36px); letter-spacing:.42em; text-indent:.42em; text-transform:uppercase; color:#fff}
+  .shadow{position:absolute; left:12%; right:12%; bottom:3%; height:8%; border-radius:50%; background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent); filter:blur(6px); animation:shad 6s ease-in-out infinite}
+  @keyframes shad{50%{transform:scaleX(.88); opacity:.7}}
+  .chip{position:absolute; z-index:3; width:clamp(34px,3.6vw,52px); aspect-ratio:1; display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:clamp(17px,1.8vw,26px);
+    background:#fff; color:var(--c); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--c); pointer-events:none; animation:bob 5s ease-in-out infinite}
+  .chip.k1{--c:var(--electric); left:0; top:8%} .chip.k2{--c:var(--red); right:1%; top:1%} .chip.k3{--c:var(--green); right:0; bottom:24%}
+  .chip.k4{--c:var(--purple); left:5%; bottom:13%} .chip.k5{--c:var(--orange); left:44%; top:0}
+  .trailer figcaption{margin:0 auto; width:max-content; max-width:100%; font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.75; display:flex; align-items:center; gap:10px}
+  .trailer figcaption::before{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(255,46,46,.25); animation:rec 1.6s ease-in-out infinite}
+  @keyframes rec{50%{opacity:.3}}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .trailer{order:-1} }
+
+  /* ---- ticker ---- */
+  .ticker{background:var(--gold); color:var(--ink); border-block:3px solid var(--ink); overflow:hidden; white-space:nowrap}
+  .ticker .run{display:inline-flex; animation:tick 40s linear infinite; padding:13px 0}
+  .ticker span{font-family:var(--display); font-weight:800; font-size:clamp(15px,1.6vw,20px); text-transform:uppercase; padding:0 22px; display:inline-flex; align-items:center; gap:44px}
+  .ticker span::after{content:""; width:12px; height:12px; background:var(--c); border:2px solid var(--ink); transform:rotate(45deg)}
+  .ticker span:nth-child(4n+1){--c:var(--red)} .ticker span:nth-child(4n+2){--c:var(--electric)} .ticker span:nth-child(4n+3){--c:var(--green)} .ticker span:nth-child(4n){--c:var(--purple)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---- load + scroll motion (only once the script runs, so the page still shows without it) ---- */
+  html.js body{animation:pagein .8s ease both}
+  @keyframes pagein{from{opacity:0}}
+  html.js .top .wrap{animation:down .7s cubic-bezier(.2,.8,.2,1) .1s both}
+  @keyframes down{from{opacity:0; transform:translateY(-24px)}}
+  html.js .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.3s + var(--d,0) * .1s)}
+  @keyframes rise{from{opacity:0; transform:translateY(28px)}}
+  html.js .swatches i{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay:calc(1.1s + var(--d,0) * .07s)}
+  @keyframes pop{from{opacity:0; transform:scale(0) rotate(-45deg)}}
+  html.js .tablet{animation:spin 2.2s cubic-bezier(.5,.05,.2,1) .4s both}
+  @keyframes spin{0%{transform:rotateY(-180deg) rotateX(14deg) scale(.72)} 70%{transform:rotateY(9deg) rotateX(-3deg) scale(1.03)} 100%{transform:none}}
+  html.js .stage{animation:fadein .5s ease .4s both}
+  html.js .stage .shadow{animation:shadin 2s ease .4s both, shad 6s ease-in-out 2.4s infinite}
+  @keyframes shadin{from{opacity:0; transform:scaleX(.4)}}
+  html.js .chip{animation:chip .6s cubic-bezier(.3,1.7,.5,1) both, bob 5s ease-in-out infinite; animation-delay:calc(2.1s + var(--d,0) * .12s), calc(2.7s + var(--d,0) * .7s)}
+  @keyframes chip{from{opacity:0; transform:scale(0) rotate(30deg)}}
+  html.js .trailer figcaption{animation:rise .7s ease 2.3s both}
+  html.js .glow{animation:drift 14s ease-in-out infinite alternate, fadein 2.4s ease .2s both}
+  html.js .glow.g2{animation:drift 11s ease-in-out infinite alternate-reverse, fadein 2.4s ease .5s both}
+  html.js .glow.g3{animation:drift 9s ease-in-out infinite alternate, fadein 2.4s ease .8s both}
+  @keyframes fadein{from{opacity:0}}
+  html.js .rv{opacity:0; transform:translateY(34px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay:calc(var(--i,0) * 70ms)}
+  html.js .rv.in{opacity:1; transform:none}
+  .btn.tf{position:relative; overflow:hidden}
+  .btn.tf::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(20,15,215,.2) 50%,transparent 70%); transform:translateX(-120%); animation:shine 4.5s ease-in-out 3s infinite}
+  @keyframes shine{0%,70%{transform:translateX(-120%)} 100%{transform:translateX(120%)}}
+  .tile,.card,.wide{transition:transform .2s ease, box-shadow .2s ease}
+  html.js .tile.rv.in,html.js .wide.rv.in,html.js .card.rv.in{transition:opacity .8s ease, transform .2s ease, box-shadow .2s ease}
+  .tile:hover,.wide:hover{transform:translate(-3px,-3px) !important; box-shadow:9px 9px 0 var(--ink)}
+  .card:hover{transform:translateY(-4px) rotate(-.6deg) !important}
   .swatches{display:flex; gap:8px; margin-top:28px}
   .swatches i{display:block; width:28px; height:28px; border:2px solid #fff; background:var(--c)}
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .trailer{order:-1} }
@@ -156,7 +230,7 @@
   footer{background:var(--ink); padding:34px 0 48px; font-size:12.5px; line-height:1.6; color:rgba(255,255,255,.6)}
   footer p{margin:0 0 6px}
   footer a{color:rgba(255,255,255,.82)}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} *,*::before,*::after{animation:none !important; transition:none !important} html.js .rv{opacity:1; transform:none} }
 </style>
 </head>
 <body>
@@ -170,24 +244,33 @@
 </header>
 
 <section class="hero" aria-label="Sightline">
+  <i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i>
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">Now in TestFlight · Preview for Apple</span>
-      <h1>One rule.<br><span class="hl">Every Apple screen.</span></h1>
-      <p class="sub">Every clue counts the bombs it can see, in straight lines across the board. Follow the sightlines, find every safe tile. No guessing, no luck. Built for iPhone, iPad and iPhone Duo.</p>
-      <div class="actions">
+      <span class="kicker rise" style="--d:0">Now in TestFlight · Preview for Apple</span>
+      <h1 class="rise" style="--d:1">One rule.<br><span class="hl">Every Apple screen.</span></h1>
+      <p class="sub rise" style="--d:2">Every clue counts the bombs it can see, in straight lines across the board. Follow the sightlines, find every safe tile. No guessing, no luck. Built for iPhone, iPad and iPhone Duo.</p>
+      <div class="actions rise" style="--d:3">
         <a class="btn tf" href="https://testflight.apple.com/join/9zAZfUp3"><svg><use href="#tf"/></svg>Play on TestFlight</a>
         <a class="btn" href="#screens">See it on each device</a>
       </div>
-      <div class="swatches" aria-hidden="true"><i style="--c:var(--electric)"></i><i style="--c:var(--purple)"></i><i style="--c:var(--red)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i><i style="--c:var(--gold)"></i></div>
+      <div class="swatches" aria-hidden="true"><i style="--d:0; --c:var(--electric)"></i><i style="--d:1; --c:var(--purple)"></i><i style="--d:2; --c:var(--red)"></i><i style="--d:3; --c:var(--orange)"></i><i style="--d:4; --c:var(--green)"></i><i style="--d:5; --c:var(--gold)"></i></div>
     </div>
     <figure class="trailer">
-      <div class="frame"><video src="media/trailer.mp4" poster="media/trailer.jpg" muted autoplay loop playsinline preload="auto" aria-label="Sightline trailer, silent"></video></div>
+      <div class="stage">
+        <div class="tilt"><div class="float"><div class="tablet">
+          <i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i>
+          <div class="face back" aria-hidden="true"><span>Sightline</span></div>
+          <div class="face front"><video src="media/trailer.mp4" poster="media/trailer.jpg" muted autoplay loop playsinline preload="auto" aria-label="Sightline trailer, silent"></video></div>
+        </div></div></div>
+        <i class="shadow"></i>
+        <b class="chip k1" style="--d:0" aria-hidden="true">2</b><b class="chip k2" style="--d:1" aria-hidden="true">3</b><b class="chip k3" style="--d:2" aria-hidden="true">1</b><b class="chip k4" style="--d:3" aria-hidden="true">4</b><b class="chip k5" style="--d:4" aria-hidden="true">0</b>
+      </div>
       <figcaption>Trailer · real gameplay · silent</figcaption>
     </figure>
   </div>
 </section>
-
+<div class="ticker" aria-hidden="true"><div class="run"><span>No guessing. Just logic.</span><span>730 levels</span><span>A new Daily every day</span><span>Live matches for up to 16</span><span>300 Grand Levels</span><span>Game Center</span><span>iCloud save sync</span><span>Now in TestFlight</span><span>No guessing. Just logic.</span><span>730 levels</span><span>A new Daily every day</span><span>Live matches for up to 16</span><span>300 Grand Levels</span><span>Game Center</span><span>iCloud save sync</span><span>Now in TestFlight</span></div></div>
 <section class="band rule">
   <div class="wrap">
     <div class="head">
@@ -323,10 +406,11 @@
 <footer>
   <div class="wrap">
     <p>© 2026 YUMLOOP GAMES LTD. Sightline is a trademark of Yumloop.</p>
-    <p>Apple, iPhone, iPad, Mac, MacBook Air, Game Center, iCloud and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Device images are Apple's official product bezels.</p>
+    <p>Apple, iPhone, iPad, Mac, MacBook Air, Game Center, iCloud and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Device images in the device section are Apple's official product bezels; the tablet at the top is a generic illustration.</p>
   </div>
 </footer>
 <script>
+document.documentElement.classList.add("js");
 /* Mac is shown only after the iPad build is verified on an Apple silicon Mac: set data-mac="on" on <html> and add clips/mac.mp4 */
 if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(document.querySelectorAll('video[data-src]'), function(v){ v.src = v.getAttribute('data-src'); v.autoplay = true; });
 /* pause loops that are off screen; with Reduced Motion nothing autoplays */
@@ -337,6 +421,28 @@ if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { rootMargin: '160px' });
   vids.forEach(function(v){ io.observe(v); });
+})();
+/* scroll reveals + pointer tilt on the hero tablet */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = '.band h2, .band .kicker, .band .sub, .shots img, .lineup figure, .tile, .wide, .stills img, .card, .sect, table.facts tr, .lockup, .close .actions';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if ('IntersectionObserver' in window) {
+    els.forEach(function(e){ var sib = [].filter.call(e.parentNode.children, function(c){ return c.matches(sel); }); e.style.setProperty('--i', Math.min(sib.indexOf(e), 8)); e.classList.add('rv'); });
+    var ro = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(e){ ro.observe(e); });
+    var chk = function(){ var h = innerHeight; els.forEach(function(e){ if (!e.classList.contains('in') && e.getBoundingClientRect().top < h * .95) { e.classList.add('in'); ro.unobserve(e); } }); };
+    var tk = 0; addEventListener('scroll', function(){ if (!tk) { tk = 1; requestAnimationFrame(function(){ tk = 0; chk(); }); } }, { passive: true });
+    setTimeout(chk, 300); setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 9000);
+  }
+  var hero = document.querySelector('.hero'), stage = document.querySelector('.stage'), tilt = stage && stage.querySelector('.tilt');
+  if (stage && matchMedia('(hover:hover)').matches) {
+    hero.addEventListener('pointermove', function(ev){
+      var r = stage.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      tilt.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', function(){ tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
 })();
 </script>
 </body>
