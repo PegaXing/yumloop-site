@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sightline for iPhone and iPad · Yumloop</title>
-<meta name="description" content="Sightline, a logic puzzle where every clue counts the bombs it can see. Built for iPhone, iPad and iPhone Duo. Now in TestFlight.">
+<meta name="description" content="Every clue has a point of view. Sightline is an original logic puzzle built for iPhone and iPad. Now in TestFlight.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#140FD7">
 <link rel="icon" href="https://yumloop.net/favicon-32.png" sizes="32x32" type="image/png">
@@ -204,6 +204,8 @@
 
   /* ---- quality + long run: colour cards ---- */
   .why{background:var(--paper); color:var(--ink)}
+  .pitch{background:var(--lilac); color:var(--ink)}
+  .pitch .sub{max-width:62ch}
   .cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:clamp(24px,3vw,40px)}
   .card{background:var(--c); color:var(--t,#fff); padding:20px 18px 22px; min-height:170px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; border:3px solid var(--ink)}
   .card b{font-family:var(--display); font-weight:800; font-size:clamp(19px,1.7vw,24px); line-height:1.05}
@@ -269,8 +271,8 @@
   <div class="wrap hero-grid">
     <div>
       <span class="kicker rise" style="--d:0">Now in TestFlight · Preview for Apple</span>
-      <h1 class="rise" style="--d:1">One rule.<br><span class="hl">Every Apple screen.</span></h1>
-      <p class="sub rise" style="--d:2">Every clue counts the bombs it can see, in straight lines across the board. Follow the sightlines, find every safe tile. No guessing, no luck. Built for iPhone, iPad and iPhone Duo.</p>
+      <h1 class="rise" style="--d:1">Every clue has<br><span class="hl">a point of view.</span></h1>
+      <p class="sub rise" style="--d:2">An original logic puzzle built for iPhone and iPad. Simple to learn, endlessly rewarding to master.</p>
       <div class="actions rise" style="--d:3">
         <a class="btn tf" href="https://testflight.apple.com/join/9zAZfUp3"><svg><use href="#tf"/></svg>Play on TestFlight</a>
         <a class="btn" href="#screens">See it on each device</a>
@@ -320,7 +322,7 @@
     <div class="lineup">
       <figure class="f-mac mac-only"><div class="dev mac"><video data-src="clips/mac.mp4" muted loop playsinline preload="none"></video><img class="bz" src="frames/mba13.png" alt="Sightline on MacBook Air"></div>
         <figcaption><b>Mac</b><p>The iPad game on Apple silicon Macs, with mouse and keyboard.</p></figcaption></figure>
-      <figure class="f-ipad"><div class="dev ipad"><video src="clips/ipad.mp4" poster="clips/ipad.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/ipadpro13.png" alt="A packed Sightline board solved on iPad Pro"></div>
+      <figure class="f-ipad"><div class="dev ipad"><video src="clips/ipad-full.mp4" poster="clips/ipad-full.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/ipadpro13.png" alt="A packed Sightline board solved on iPad Pro"></div>
         <figcaption><b>iPad</b><p>Room for the biggest boards, and for 300 Grand Levels made for a longer sit-down session.</p></figcaption></figure>
       <figure class="f-duo-open"><div class="dev duo-open"><video src="clips/duo-open.mp4" poster="clips/duo-open.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/duo-open.png" alt="Sightline on iPhone Duo, unfolded, ending on a bomb"></div>
         <figcaption><b>iPhone Duo, open</b><p>The board grows to fill the inner screen. One wrong tap and it's a bomb.</p></figcaption></figure>
@@ -370,7 +372,7 @@
 
 <section class="band why">
   <div class="wrap">
-    <span class="kicker">Quality and the long run</span>
+    <span class="kicker">Quality and replay</span>
     <h2>Small rules, carefully made. Built to come back to.</h2>
     <div class="sect">Quality</div>
     <div class="cards">
@@ -393,6 +395,14 @@
   </div>
 </section>
 
+<section class="band pitch">
+  <div class="wrap">
+    <span class="kicker">Apple Arcade</span>
+    <h2>Built for the long run</h2>
+    <p class="sub">Sightline combines the accessibility of a daily puzzle with the depth of a handcrafted logic game and the excitement of competitive multiplayer. We believe its breadth of content, daily challenges and integration with Apple's ecosystem make it a natural fit for Apple Arcade.</p>
+  </div>
+</section>
+
 <section class="band facts-band">
   <div class="wrap facts-grid">
     <div>
@@ -401,7 +411,7 @@
       <p class="sub">An independent logic puzzle from Yumloop, in public beta on TestFlight for iPhone and iPad.</p>
     </div>
     <table class="facts">
-      <tr><th>Developer</th><td>Yumloop (YUMLOOP GAMES LTD), an independent studio. Designed by Yoni, the Creator.</td></tr>
+      <tr><th>Developer</th><td>Developed by Yumloop (YUMLOOP GAMES LTD), an independent Scottish games studio founded by former Rockstar Games designer Yoni Shihor.</td></tr>
       <tr><th>Genre</th><td>Logic puzzle / deduction</td></tr>
       <tr><th>Content</th><td>730 levels: a 400-level campaign, 300 Grand Levels and 30 Time Challenge levels, plus a new Daily every day</td></tr>
       <tr><th>Apple devices</th><td>iPhone and iPad, iOS 15 or later, including iPhone Duo<span class="mac-only"> · Mac with Apple silicon</span></td></tr>
