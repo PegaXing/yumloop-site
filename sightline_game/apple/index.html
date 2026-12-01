@@ -13,189 +13,287 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=JetBrains+Mono:wght@500&family=Nunito+Sans:wght@400;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
-  :root{ --blue:#140FD7; --lilac:#BFA6FD; --gold:#F5B301; --ink:#06062B;
+  :root{ --blue:#140FD7; --electric:#0040f7; --purple:#a040d8; --red:#ff2e2e; --orange:#ff9500; --green:#0eb14a; --gold:#f5b942; --pink:#f0a6c8;
+         --lilac:#BFA6FD; --ink:#06062B; --paper:#fff;
          --sans:Archivo,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; --display:Sora,var(--sans) }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
   body{margin:0; min-height:100svh; background:var(--blue); color:#fff; font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden}
   img,video{display:block; max-width:100%}
-  a{color:#fff}
-  :focus-visible{outline:2px solid #fff; outline-offset:4px}
-  .wrap{width:min(1160px, 100% - 32px); margin:0 auto}
-  @media (min-width:700px){ .wrap{width:min(1160px, 100% - clamp(40px,8vw,120px))} }
-  header.top{display:flex; align-items:center; justify-content:space-between; padding:clamp(18px,3vw,30px) 0; gap:16px}
-  header.top img{width:min(88px,22vw); height:auto}
-  .kicker{font-family:var(--mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.66)}
-  .kicker.q{color:var(--lilac)}
-  h1{font-family:var(--display); font-weight:800; font-size:clamp(36px,6vw,80px); line-height:.98; letter-spacing:-.02em; margin:.2em 0 .35em; text-wrap:balance}
-  h2{font-family:var(--display); font-weight:800; font-size:clamp(28px,3.8vw,50px); letter-spacing:-.015em; line-height:1.04; margin:.25em 0 .5em; text-wrap:balance}
-  h2 .q, h1 .q{color:var(--lilac)}
-  h3{font-family:var(--display); font-weight:800; font-size:clamp(18px,1.8vw,22px); margin:0 0 8px}
-  p{line-height:1.5}
-  .lede{font-size:clamp(18px,1.7vw,23px); line-height:1.42; max-width:40ch; margin:0 0 .8em}
-  .lede b{font-weight:600; color:var(--gold)}
-  .sub{font-size:clamp(15px,1.25vw,18px); color:rgba(255,255,255,.88); max-width:58ch; margin:0 0 1em}
-  .rule{height:1px; background:rgba(255,255,255,.28); border:0; margin:0 0 clamp(22px,3vw,36px)}
-  section{padding:clamp(36px,5vw,84px) 0}
-  .lockup .wm{font-family:'Nunito Sans',Archivo,sans-serif; font-weight:400; font-size:clamp(26px,4.4vw,58px); line-height:1; letter-spacing:.42em; margin-left:-.06em; text-transform:uppercase; white-space:nowrap}
-  .lockup .lp{display:inline-block; margin-top:12px; font-family:var(--mono); font-size:11px; letter-spacing:.3em; text-transform:uppercase; border:2px solid #fff; padding:6px 12px}
-  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(18px,2.4vw,28px)}
-  .actions a{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; padding:14px 18px; border:1px solid rgba(255,255,255,.7); transition:background .15s linear, color .15s linear}
-  .actions a:hover{background:#fff; color:var(--blue)}
-  .actions a.solid{background:#fff; color:var(--blue)} .actions a.solid:hover{background:transparent; color:#fff}
+  a{color:inherit}
+  :focus-visible{outline:3px solid #fff; outline-offset:4px}
+  .wrap{width:min(1200px, 100% - 32px); margin:0 auto}
+  @media (min-width:700px){ .wrap{width:min(1200px, 100% - clamp(40px,8vw,120px))} }
+  .kicker{font-family:var(--mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase; opacity:.8}
+  h1,h2,h3{font-family:var(--display); font-weight:800; text-wrap:balance; margin:0}
+  h1{font-size:clamp(40px,6.6vw,92px); line-height:.95; letter-spacing:-.025em}
+  h2{font-size:clamp(30px,4.4vw,60px); line-height:1; letter-spacing:-.02em; margin:.25em 0 .4em}
+  h3{font-size:clamp(18px,1.7vw,22px); line-height:1.15; margin:0 0 6px}
+  p{line-height:1.5; margin:0}
+  .sub{font-size:clamp(16px,1.35vw,19px); max-width:56ch; opacity:.92}
+  .band{padding:clamp(56px,8vw,120px) 0; position:relative}
+  .btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; padding:15px 20px; border:2px solid currentColor; transition:transform .15s ease, background .15s linear, color .15s linear; white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.tf{background:#fff; color:var(--blue); border-color:#fff; box-shadow:5px 5px 0 var(--ink)}
+  .btn.tf:hover{box-shadow:7px 7px 0 var(--ink)}
+  .btn svg{width:18px; height:18px; flex:none}
+  .actions{display:flex; flex-wrap:wrap; gap:12px}
 
-  /* ---- devices: Apple's official bezels, used as supplied (no tilt, no shadow, no animation of the device).
-         The game recording plays in the screen opening, underneath the bezel PNG. ---- */
+  /* ---- top bar ---- */
+  .top{position:absolute; inset:0 0 auto 0; z-index:5; padding:clamp(14px,2.4vw,26px) 0}
+  .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .top img{width:min(78px,20vw); height:auto}
+  .top .btn{padding:10px 14px; font-size:11px; border-width:1.5px; background:rgba(6,6,43,.35); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+
+  /* ---- hero: the trailer, full bleed ---- */
+  .hero{position:relative; background:var(--ink); overflow:hidden}
+  .hero video{width:100%; height:min(92svh, 56.25vw); min-height:420px; object-fit:cover}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,6,43,.88) 0%, rgba(6,6,43,.6) 38%, rgba(6,6,43,0) 66%), linear-gradient(180deg, rgba(6,6,43,.5) 0%, rgba(6,6,43,0) 22%, rgba(6,6,43,0) 55%, rgba(6,6,43,.8) 100%); pointer-events:none}
+  .hero h1, .hero p.sub{text-shadow:0 2px 18px rgba(6,6,43,.6)}
+  .hero .copy{position:absolute; z-index:2; left:0; right:0; bottom:clamp(26px,5vw,64px)}
+  .hero .copy .kicker{display:inline-block; background:var(--red); color:#fff; opacity:1; padding:6px 10px; margin-bottom:16px}
+  .hero h1 .hl{color:var(--gold)}
+  .hero p.sub{margin:16px 0 24px; max-width:44ch}
+  @media (max-width:760px){
+    .hero video{height:auto; min-height:0; aspect-ratio:16/9}
+    .hero::after{background:linear-gradient(180deg, rgba(6,6,43,.5) 0%, rgba(6,6,43,0) 30%)}
+    .hero .copy{position:relative; bottom:auto; background:var(--ink); padding:22px 0 40px}
+  }
+
+  /* ---- the rule: App Store screenshots strip ---- */
+  .rule{background:var(--pink); color:var(--ink)}
+  .rule .head{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,5vw,80px); align-items:end; margin-bottom:clamp(30px,4vw,54px)}
+  .rule .head .sub{opacity:.85}
+  @media (max-width:820px){ .rule .head{grid-template-columns:1fr} }
+  .shots{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(10px,1.6vw,22px)}
+  .shots img{width:100%; height:auto; border-radius:clamp(10px,1.4vw,18px); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); background:#fff}
+  .shots img:nth-child(odd){transform:translateY(clamp(0px,2vw,26px))}
+  @media (max-width:760px){
+    .shots{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding:4px 16px 20px; margin:0 -16px; scrollbar-width:none}
+    .shots::-webkit-scrollbar{display:none}
+    .shots img{flex:0 0 58%; scroll-snap-align:center}
+    .shots img:nth-child(odd){transform:none}
+  }
+
+  /* ---- devices: one lineup. Apple's official bezels, used as supplied (no tilt, no shadow, no animation of the device). ---- */
+  .screens{background:var(--ink)}
+  .screens h2 .hl{background:linear-gradient(90deg,var(--electric),var(--purple) 35%,var(--orange) 68%,var(--red)); -webkit-background-clip:text; background-clip:text; color:transparent}
   .dev{position:relative; flex:none}
   .dev > img.bz{position:relative; z-index:2; width:100%; height:auto; pointer-events:none; user-select:none}
-  .dev > video, .dev > .still{position:absolute; z-index:1; object-fit:cover; background:#000; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat}
+  .dev > video{position:absolute; z-index:1; object-fit:cover; background:#000; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat}
   .dev.iphone > video{left:5.312%; top:2.523%; width:89.375%; height:94.954%; -webkit-mask-image:url(frames/mask-iphone.png); mask-image:url(frames/mask-iphone.png)}
   .dev.duo-open > video{left:5.333%; top:3.874%; width:89.333%; height:92.252%; -webkit-mask-image:url(frames/mask-duo-open.png); mask-image:url(frames/mask-duo-open.png)}
   .dev.duo-closed > video{left:5.625%; top:3.700%; width:88.750%; height:92.601%; -webkit-mask-image:url(frames/mask-duo-closed.png); mask-image:url(frames/mask-duo-closed.png)}
   .dev.ipad > video{left:5.091%; top:4.111%; width:89.818%; height:91.777%; -webkit-mask-image:url(frames/mask-ipad.png); mask-image:url(frames/mask-ipad.png)}
   .dev.mac > video{left:12.25%; top:12.75%; width:75.5%; height:74.5%}
-  /* relative real-world sizes: iPad Pro 13" ≈ 281 mm tall, iPhone 18 Pro ≈ 150 mm, MacBook Air 13" screen ≈ 300 mm wide */
-  .stage{display:flex; align-items:flex-end; justify-content:center; gap:clamp(10px,2.2vw,28px); padding:clamp(16px,3vw,36px) 0 0}
-  .stage .ipad{width:34%} .stage .duo-open{width:25%} .stage .iphone{width:15%} .stage .mac{width:46%}
   html[data-mac="off"] .mac-only{display:none !important}
-  html[data-mac="on"] .stage .ipad{width:26%} html[data-mac="on"] .stage .duo-open{width:18.5%} html[data-mac="on"] .stage .iphone{width:11.2%} html[data-mac="on"] .stage .mac{width:40%}
-  @media (max-width:700px){
-    .stage{flex-wrap:wrap; gap:14px 12px}
-    .stage .ipad{width:58%} .stage .iphone{width:26%} .stage .duo-open{width:46%} .stage .mac{width:100%; order:-1}
-    html[data-mac="on"] .stage .ipad{width:58%} html[data-mac="on"] .stage .iphone{width:26%} html[data-mac="on"] .stage .duo-open{width:46%} html[data-mac="on"] .stage .mac{width:100%}
+  .lineup{display:grid; grid-template-columns:34fr 25fr 18fr 15fr; gap:clamp(14px,2.4vw,34px); align-items:end; margin-top:clamp(30px,4vw,56px)}
+  html[data-mac="on"] .lineup{grid-template-columns:40fr 26fr 18.5fr 13fr 11.2fr}
+  .lineup figure{margin:0; display:flex; flex-direction:column; justify-content:flex-end; height:100%}
+  .lineup figcaption{margin-top:18px; padding-top:12px; border-top:4px solid var(--c)}
+  .lineup figcaption b{display:block; font-family:var(--mono); font-weight:500; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--c); margin-bottom:6px}
+  .lineup figcaption p{font-size:14.5px; opacity:.85}
+  .lineup .ipad{--c:#4f7bff} .lineup .duo-open{--c:#c77dff} .lineup .duo-closed{--c:var(--orange)} .lineup .iphone{--c:#ff5a5a} .lineup .mac{--c:var(--green)}
+  @media (max-width:820px){
+    .lineup, html[data-mac="on"] .lineup{grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 16px}
+    .lineup .f-ipad{grid-column:1 / -1} .lineup .f-ipad .dev{width:86%; margin:0 auto}
+    .lineup .f-duo-open{grid-column:1 / -1} .lineup .f-duo-open .dev{width:70%; margin:0 auto}
+    .lineup .f-duo-closed .dev{width:84%; margin:0 auto} .lineup .f-iphone .dev{width:66%; margin:0 auto}
+    .lineup .f-mac{grid-column:1 / -1}
   }
-  .cap{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.66); margin-top:12px; text-align:center}
+  .note{margin-top:clamp(26px,3vw,40px); font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; opacity:.6}
 
-  .split{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(28px,5vw,80px); align-items:center}
-  .split .dev{width:min(300px,70%); margin:0 auto}
-  @media (max-width:800px){ .split{grid-template-columns:1fr} }
+  /* ---- mechanics: coloured tiles ---- */
+  .mech{background:var(--gold); color:var(--ink)}
+  .tiles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.8vw,22px); margin-top:clamp(26px,3.4vw,44px)}
+  .tile{background:var(--c); color:#fff; border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); display:flex; flex-direction:column}
+  .tile .clip{padding:clamp(10px,1.2vw,16px) clamp(10px,1.2vw,16px) 0}
+  .tile video{width:100%; aspect-ratio:720/768; object-fit:cover; border:3px solid var(--ink); background:#fff}
+  .tile .b{padding:14px clamp(12px,1.4vw,18px) 18px}
+  .tile .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.85; margin-bottom:4px}
+  .tile p{font-size:14.5px; opacity:.95}
+  .tile:nth-child(1){--c:var(--electric)} .tile:nth-child(2){--c:var(--green)} .tile:nth-child(3){--c:var(--purple)}
+  .tile:nth-child(4){--c:var(--red)} .tile:nth-child(5){--c:var(--orange)} .tile:nth-child(6){--c:#3d6aff}
+  @media (max-width:860px){ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:460px){ .tiles{grid-template-columns:1fr} }
 
-  .screens{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,40px); align-items:end}
-  html[data-mac="on"] .screens{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .screens figure{margin:0; display:flex; flex-direction:column}
-  .screens .devs{display:flex; align-items:flex-end; justify-content:center; gap:12px; min-height:0}
-  .screens .iphone{width:46%} .screens .ipad{width:84%} .screens .duo-open{width:54%} .screens .duo-closed{width:38%} .screens .mac{width:100%}
-  .screens figcaption{margin-top:18px; border-top:1px solid rgba(255,255,255,.3); padding-top:14px}
-  .screens figcaption p{margin:0; color:rgba(255,255,255,.88); font-size:15px}
-  @media (max-width:860px){ .screens, html[data-mac="on"] .screens{grid-template-columns:1fr; gap:48px} .screens .devs{max-width:420px; margin:0 auto; width:100%} }
+  /* ---- big boards and multiplayer ---- */
+  .big{background:var(--purple)}
+  .duo2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,26px); margin-top:clamp(26px,3.4vw,44px)}
+  .wide{margin:0; background:var(--ink); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink)}
+  .wide video, .wide img{width:100%; height:auto; aspect-ratio:2/1; object-fit:cover}
+  .wide figcaption{padding:16px 18px 20px}
+  .wide figcaption p{font-size:14.5px; opacity:.88}
+  .wide .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px}
+  .stills{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,18px); margin-top:clamp(14px,2vw,26px)}
+  .stills img{width:100%; height:auto; aspect-ratio:1600/818; object-fit:cover; border:3px solid var(--ink)}
+  @media (max-width:860px){ .duo2{grid-template-columns:1fr} .stills{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
-  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
-  .grid div{border:1px solid rgba(255,255,255,.35); padding:18px 18px 16px; font-size:15px; line-height:1.5; color:rgba(255,255,255,.9)}
-  .grid div b{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--lilac); margin-bottom:8px}
-  @media (max-width:860px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+  /* ---- quality + long run: colour cards ---- */
+  .why{background:var(--paper); color:var(--ink)}
+  .cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:clamp(24px,3vw,40px)}
+  .card{background:var(--c); color:var(--t,#fff); padding:20px 18px 22px; min-height:170px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; border:3px solid var(--ink)}
+  .card b{font-family:var(--display); font-weight:800; font-size:clamp(19px,1.7vw,24px); line-height:1.05}
+  .card p{font-size:14.5px; opacity:.95}
+  .c1{--c:var(--electric)} .c2{--c:var(--red)} .c3{--c:var(--gold); --t:var(--ink)} .c4{--c:var(--green)}
+  .c5{--c:var(--purple)} .c6{--c:var(--orange); --t:var(--ink)} .c7{--c:var(--ink)} .c8{--c:var(--pink); --t:var(--ink)}
+  .c9{--c:#3d6aff} .c10{--c:var(--blue)} .c11{--c:var(--lilac); --t:var(--ink)} .c12{--c:var(--red)}
+  .sect{font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; margin:clamp(34px,4vw,54px) 0 0; display:flex; align-items:center; gap:12px}
+  .sect::after{content:""; flex:1; height:3px; background:var(--ink)}
+  @media (max-width:980px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:460px){ .cards{grid-template-columns:1fr} .card{min-height:0} }
 
+  /* ---- facts + close ---- */
+  .facts-band{background:var(--electric)}
+  .facts-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(26px,5vw,80px); align-items:start}
+  @media (max-width:820px){ .facts-grid{grid-template-columns:1fr} }
   table.facts{width:100%; border-collapse:collapse; font-size:16px}
-  table.facts th, table.facts td{text-align:left; vertical-align:top; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.25)}
-  table.facts th{font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--lilac); width:34%; padding-right:16px}
-  .close{text-align:center}
+  table.facts th, table.facts td{text-align:left; vertical-align:top; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.35)}
+  table.facts th{font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); width:34%; padding-right:16px}
+  .close{background:var(--red); text-align:center}
+  .lockup .wm{font-family:'Nunito Sans',Archivo,sans-serif; font-weight:400; font-size:clamp(30px,5.4vw,72px); line-height:1; letter-spacing:.42em; text-indent:.42em; text-transform:uppercase; white-space:nowrap}
+  .lockup .lp{display:inline-block; margin-top:14px; font-family:var(--mono); font-size:11px; letter-spacing:.3em; text-transform:uppercase; border:2px solid #fff; padding:6px 12px}
+  .close .sub{margin:20px auto 26px}
   .close .actions{justify-content:center}
-  footer{padding:36px 0 48px; font-size:12.5px; line-height:1.6; color:rgba(255,255,255,.6); border-top:1px solid rgba(255,255,255,.2)}
-  footer a{color:rgba(255,255,255,.8)}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  .close .btn.tf{color:var(--red)}
+  footer{background:var(--ink); padding:34px 0 48px; font-size:12.5px; line-height:1.6; color:rgba(255,255,255,.6)}
+  footer p{margin:0 0 6px}
+  footer a{color:rgba(255,255,255,.82)}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.6 2.6L16.2 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="top">
+  <div class="wrap">
     <a href="https://yumloop.net/" aria-label="Yumloop"><img src="https://yumloop.net/yumloop-logo.png" alt="Yumloop"></a>
-    <span class="kicker">Preview for Apple</span>
-  </header>
+    <a class="btn" href="https://testflight.apple.com/join/9zAZfUp3">TestFlight</a>
+  </div>
+</header>
 
-  <section style="padding-top:clamp(8px,2vw,24px)">
-    <div class="lockup"><div class="wm">Sightline</div><span class="lp">Logic puzzle</span></div>
-    <h1>One rule. <span class="q">Every Apple screen.</span></h1>
-    <p class="lede">Every clue counts the bombs it can <b>see</b>, in straight lines across the board. Follow the sightlines, find every safe tile. <b>No guessing. No luck.</b></p>
-    <div class="actions">
-      <a class="solid" href="https://testflight.apple.com/join/9zAZfUp3">Play on TestFlight</a>
-      <a href="#screens">See it on each device</a>
-      <a href="mailto:yoni@yumloop.net?subject=Sightline">Contact the founder</a>
+<section class="hero" aria-label="Sightline trailer">
+  <video src="media/trailer.mp4" poster="media/trailer.jpg" muted autoplay loop playsinline preload="auto" aria-label="Sightline trailer, silent"></video>
+  <div class="copy">
+    <div class="wrap">
+      <span class="kicker">Now in TestFlight · Preview for Apple</span>
+      <h1>One rule.<br><span class="hl">Every Apple screen.</span></h1>
+      <p class="sub">Every clue counts the bombs it can see, in straight lines across the board. Follow the sightlines, find every safe tile. No guessing, no luck.</p>
+      <div class="actions">
+        <a class="btn tf" href="https://testflight.apple.com/join/9zAZfUp3"><svg><use href="#tf"/></svg>Play on TestFlight</a>
+        <a class="btn" href="#screens">See it on each device</a>
+      </div>
     </div>
-    <div class="stage" aria-label="Sightline running on MacBook Air, iPad Pro, iPhone Duo and iPhone 18 Pro">
-      <div class="dev mac mac-only"><video data-src="clips/mac.mp4" muted loop playsinline preload="none"></video><img class="bz" src="frames/mba13.png" alt="Sightline on MacBook Air"></div>
-      <div class="dev ipad"><video src="clips/ipad.mp4" poster="clips/ipad.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/ipadpro13.png" alt="Sightline on iPad Pro"></div>
-      <div class="dev duo-open"><video src="clips/duo-open.mp4" poster="clips/duo-open.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/duo-open.png" alt="Sightline on iPhone Duo, unfolded"></div>
-      <div class="dev iphone"><video src="clips/iphone.mp4" poster="clips/iphone.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/iphone18pro.png" alt="Sightline on iPhone 18 Pro"></div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">The rule in ten seconds</span>
+        <h2>Minesweeper looks next door. Sightline looks across the board.</h2>
+      </div>
+      <p class="sub">A clue's number is how many bombs it can see in a straight line, up to the first wall. Open a tile you can prove is safe and its own sightlines give you the next clue. Every board is checked by a solver, so every board can be solved by reasoning alone.</p>
     </div>
-    <p class="cap">Real gameplay from the iOS build, recorded at each device's screen size. Silent.</p>
-  </section>
+    <div class="shots" aria-label="Sightline App Store screenshots">
+      <img src="media/store-1.jpg" alt="Sightline: a puzzle of sight, logic and deduction" loading="lazy" width="600" height="1300">
+      <img src="media/store-2.jpg" alt="No guessing. Just logic." loading="lazy" width="600" height="1300">
+      <img src="media/store-3.jpg" alt="How far can you see?" loading="lazy" width="600" height="1300">
+      <img src="media/store-4.jpg" alt="Follow the sightlines" loading="lazy" width="600" height="1300">
+      <img src="media/store-5.jpg" alt="Every number is a clue" loading="lazy" width="600" height="1300">
+    </div>
+  </div>
+</section>
 
-  <hr class="rule">
+<section class="band screens" id="screens">
+  <div class="wrap">
+    <span class="kicker">Made for each screen</span>
+    <h2>The same game, <span class="hl">fitted to every device.</span></h2>
+    <p class="sub">The board, the controls and the type are laid out for each screen, not stretched. Progress follows you between devices through iCloud.</p>
+    <div class="lineup">
+      <figure class="f-mac mac-only"><div class="dev mac"><video data-src="clips/mac.mp4" muted loop playsinline preload="none"></video><img class="bz" src="frames/mba13.png" alt="Sightline on MacBook Air"></div>
+        <figcaption><b>Mac</b><p>The iPad game on Apple silicon Macs, with mouse and keyboard.</p></figcaption></figure>
+      <figure class="f-ipad"><div class="dev ipad"><video src="clips/ipad.mp4" poster="clips/ipad.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/ipadpro13.png" alt="A packed Sightline board solved on iPad Pro"></div>
+        <figcaption><b>iPad</b><p>Room for the biggest boards, and for 300 Grand Levels made for a longer sit-down session.</p></figcaption></figure>
+      <figure class="f-duo-open"><div class="dev duo-open"><video src="clips/duo-open.mp4" poster="clips/duo-open.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/duo-open.png" alt="Sightline on iPhone Duo, unfolded, ending on a bomb"></div>
+        <figcaption><b>iPhone Duo, open</b><p>The board grows to fill the inner screen. One wrong tap and it's a bomb.</p></figcaption></figure>
+      <figure class="f-duo-closed"><div class="dev duo-closed"><video src="clips/duo-closed.mp4" poster="clips/duo-closed.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/duo-closed.png" alt="Sightline on iPhone Duo, folded"></div>
+        <figcaption><b>iPhone Duo, folded</b><p>Plays like a phone on the outer screen.</p></figcaption></figure>
+      <figure class="f-iphone"><div class="dev iphone"><video src="clips/iphone.mp4" poster="clips/iphone.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/iphone18pro.png" alt="A Sightline level solved on iPhone 18 Pro"></div>
+        <figcaption><b>iPhone</b><p>One-handed, a level in a few minutes.</p></figcaption></figure>
+    </div>
+    <p class="note">Real gameplay from the iOS build, recorded at each device's screen size in Vibrant mode. Silent.</p>
+  </div>
+</section>
 
-  <section class="split">
-    <div class="dev iphone"><video src="clips/rule.mp4" poster="clips/rule.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/iphone18pro.png" alt="Tapping tiles in an early Sightline level on iPhone"></div>
+<section class="band mech">
+  <div class="wrap">
+    <span class="kicker">Six ways to bend a sightline</span>
+    <h2>One idea that keeps twisting into something new.</h2>
+    <p class="sub">Each new mechanic arrives with a short hands-on lesson, then a run of levels built around it.</p>
+    <div class="tiles">
+      <figure class="tile"><div class="clip"><video src="media/walls.mp4" poster="media/walls.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline stopping at a wall"></video></div><div class="b"><div class="k">Level 5</div><h3>Walls</h3><p>Sightlines stop dead at a wall and cannot see past it.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/channels.mp4" poster="media/channels.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline passing along a channel"></video></div><div class="b"><div class="k">Level 9</div><h3>Channels</h3><p>Sight passes through the way the arrows point, and is blocked across them.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/purple.mp4" poster="media/purple.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A purple tile counting its neighbours"></video></div><div class="b"><div class="k">Level 12</div><h3>Purple tiles</h3><p>Count the bombs in the eight tiles around them and ignore sightlines entirely.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/mirrors.mp4" poster="media/mirrors.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline bent by a mirror"></video></div><div class="b"><div class="k">Level 25</div><h3>Mirrors</h3><p>A slanted mirror bends a sightline 90°. Several can curve one line around the board.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/oneway.mp4" poster="media/oneway.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A one-way arrow letting sight pass one way"></video></div><div class="b"><div class="k">Level 50</div><h3>One-way arrows</h3><p>Sight passes only the way the arrow points. Every other direction is blocked.</p></div></figure>
+      <figure class="tile"><div class="clip"><video src="media/portals.mp4" poster="media/portals.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline entering one portal and leaving the other"></video></div><div class="b"><div class="k">Level 75</div><h3>Portals</h3><p>A sightline entering one exits the other, reaching bombs a straight line never could.</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band big">
+  <div class="wrap">
+    <span class="kicker">Go big, then go head to head</span>
+    <h2>300 Grand Levels. Live matches for up to 16.</h2>
+    <div class="duo2">
+      <figure class="wide"><video src="media/grand.mp4" poster="media/grand.jpg" muted autoplay loop playsinline preload="metadata" aria-label="A sightline bending through mirrors and portals around Grand Level 300"></video>
+        <figcaption><div class="k">Grand Levels</div><p>A second campaign of large boards drawn as pictures: mazes, castles, islands, constellations.</p></figcaption></figure>
+      <figure class="wide"><video src="media/mp-end.mp4" poster="media/mp-end.jpg" muted autoplay loop playsinline preload="metadata" aria-label="The last player standing wins a multiplayer Elimination match"></video>
+        <figcaption><div class="k">Multiplayer</div><p>2 to 16 players on one board, in Elimination, Ranked and Derby. In Elimination one mistake and you're out; the last one standing wins.</p></figcaption></figure>
+    </div>
+    <div class="stills">
+      <img src="media/still-grand-163.jpg" alt="Grand Level 163" loading="lazy" width="1600" height="818">
+      <img src="media/still-grand-300.jpg" alt="Grand Level 300, drawn as the number 300" loading="lazy" width="1600" height="818">
+      <img src="media/still-mp-match.jpg" alt="A live multiplayer match with players being knocked out" loading="lazy" width="1600" height="818">
+      <img src="media/still-mp-win.jpg" alt="Multiplayer results: You win" loading="lazy" width="1600" height="818">
+    </div>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <span class="kicker">Quality and the long run</span>
+    <h2>Small rules, carefully made. Built to come back to.</h2>
+    <div class="sect">Quality</div>
+    <div class="cards">
+      <div class="card c1"><b>No guessing</b><p>Every one of the 730 levels is verified by our solver: there is always a safe tile you can prove.</p></div>
+      <div class="card c2"><b>Touch first</b><p>Tap to open, hold to flag, pinch to zoom on big boards. Haptics confirm every move.</p></div>
+      <div class="card c3"><b>Teaches itself</b><p>Hands-on lessons introduce each mechanic, then levels build on it.</p></div>
+      <div class="card c4"><b>Accessible</b><p>Colour-blind palettes, Reduced Motion support and clear, high-contrast tiles.</p></div>
+      <div class="card c5"><b>Hints</b><p>Stuck on a hard board? A hint gets you moving again without spoiling the rest.</p></div>
+      <div class="card c6"><b>Your pace</b><p>No timer on campaign boards. Speed only when you choose Time Challenge.</p></div>
+      <div class="card c7"><b>Vibrant or calm</b><p>Bold colours like the clips on this page, or soft pastel boards. The player chooses.</p></div>
+      <div class="card c8"><b>Game Center</b><p>Achievements and leaderboards with the player's Game Center account.</p></div>
+    </div>
+    <div class="sect">Why players come back</div>
+    <div class="cards">
+      <div class="card c9"><b>The Daily</b><p>One new board a day, the same for every player, with a global leaderboard and a day streak.</p></div>
+      <div class="card c10"><b>Time Challenge</b><p>30 levels against the clock for players who want speed as well as logic.</p></div>
+      <div class="card c11"><b>Grand Levels</b><p>300 large boards that unlock after the campaign's opening chapters.</p></div>
+      <div class="card c12"><b>One save</b><p>Campaign, Grand Levels and streaks shared between iPhone and iPad through iCloud.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band facts-band">
+  <div class="wrap facts-grid">
     <div>
-      <span class="kicker q">The rule in ten seconds</span>
-      <h2>Minesweeper stopped looking next door. <span class="q">Sightline looks across the whole board.</span></h2>
-      <p class="sub">A clue's number is how many bombs it can see in a straight line, up to the first wall. Tap a tile you can prove is safe and its own sightlines light up, giving you the next clue.</p>
-      <p class="sub">Then walls, mirrors, channels, one-way tiles and portals start bending those lines. Every board is checked by a solver, so every board can be solved by reasoning alone.</p>
+      <span class="kicker">Facts</span>
+      <h2>Sightline at a glance</h2>
+      <p class="sub">An independent logic puzzle from Yumloop, in public beta on TestFlight for iPhone and iPad.</p>
     </div>
-  </section>
-
-  <hr class="rule">
-
-  <section id="screens">
-    <span class="kicker q">Made for each screen</span>
-    <h2>The same game, <span class="q">fitted to every device.</span></h2>
-    <p class="sub" style="margin-bottom:clamp(28px,4vw,48px)">The board, the controls and the type are laid out for each screen, not stretched. Progress follows you between devices through iCloud.</p>
-    <div class="screens">
-      <figure>
-        <div class="devs"><div class="dev iphone"><video src="clips/iphone.mp4" poster="clips/iphone.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/iphone18pro.png" alt="Sightline campaign on iPhone"></div></div>
-        <figcaption><h3>iPhone</h3><p>One-handed, a level in a few minutes. Built for the bus, the queue and the Daily with your coffee.</p></figcaption>
-      </figure>
-      <figure>
-        <div class="devs"><div class="dev ipad"><video src="clips/ipad.mp4" poster="clips/ipad.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/ipadpro13.png" alt="A large Sightline campaign board on iPad"></div></div>
-        <figcaption><h3>iPad</h3><p>Room for the biggest boards, and for the 300 Grand Levels made for a longer sit-down session.</p></figcaption>
-      </figure>
-      <figure>
-        <div class="devs">
-          <div class="dev duo-closed"><video src="clips/duo-closed.mp4" poster="clips/duo-closed.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/duo-closed.png" alt="Sightline on iPhone Duo, folded"></div>
-          <div class="dev duo-open"><video src="clips/duo-open.mp4" poster="clips/duo-open.jpg" muted autoplay loop playsinline preload="metadata"></video><img class="bz" src="frames/duo-open.png" alt="Sightline on iPhone Duo, unfolded"></div>
-        </div>
-        <figcaption><h3>iPhone Duo</h3><p>Folded, it plays like a phone on the outer screen. Unfolded, the board grows to fill the inner screen, in either orientation.</p></figcaption>
-      </figure>
-      <figure class="mac-only">
-        <div class="devs"><div class="dev mac"><video data-src="clips/mac.mp4" muted loop playsinline preload="none"></video><img class="bz" src="frames/mba13.png" alt="Sightline on MacBook Air"></div></div>
-        <figcaption><h3>Mac</h3><p>The iPad game on Apple silicon Macs, with mouse and keyboard, on the same save.</p></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <hr class="rule">
-
-  <section>
-    <span class="kicker q">Quality</span>
-    <h2>Small rules, <span class="q">carefully made.</span></h2>
-    <div class="grid">
-      <div><b>No guessing</b>Every one of the 730 levels is verified by our solver: there is always a safe tile you can prove.</div>
-      <div><b>Touch first</b>Tap to open, hold to flag, pinch to zoom on big boards. Haptics confirm every move.</div>
-      <div><b>Teaches itself</b>Each new mechanic arrives with a short hands-on lesson, then a run of levels built around it.</div>
-      <div><b>Accessible</b>Colour-blind palettes, Reduced Motion support and clear, high-contrast tiles.</div>
-      <div><b>Hints</b>Stuck on a hard board? A hint gets you moving again without spoiling the rest.</div>
-      <div><b>Your pace</b>No timer on campaign boards. Speed is there only when you choose Time Challenge.</div>
-    </div>
-  </section>
-
-  <hr class="rule">
-
-  <section>
-    <span class="kicker q">Why players come back</span>
-    <h2>Built for the long run, <span class="q">a few minutes at a time.</span></h2>
-    <div class="grid">
-      <div><b>The Daily</b>One new board a day, the same for every player, with a global leaderboard and a day streak.</div>
-      <div><b>Time Challenge</b>30 levels against the clock for players who want speed as well as logic.</div>
-      <div><b>Grand Levels</b>300 large boards that unlock after the campaign's opening chapters.</div>
-      <div><b>Live multiplayer</b>2 to 16 players on one board: Elimination, Ranked and Derby.</div>
-      <div><b>Game Center</b>Achievements and leaderboards, signed in with the player's Game Center account.</div>
-      <div><b>One save</b>Campaign, Grand Levels and streaks shared between iPhone and iPad through iCloud.</div>
-    </div>
-  </section>
-
-  <hr class="rule">
-
-  <section>
-    <span class="kicker q">Facts</span>
-    <h2>Sightline at a glance</h2>
     <table class="facts">
       <tr><th>Developer</th><td>Yumloop (YUMLOOP GAMES LTD), an independent studio. Designed by Yoni, founder.</td></tr>
       <tr><th>Genre</th><td>Logic puzzle / deduction</td></tr>
@@ -206,18 +304,21 @@
       <tr><th>Other platforms</th><td>Sightline is also coming to PC.</td></tr>
       <tr><th>Contact</th><td><a href="mailto:yoni@yumloop.net?subject=Sightline">yoni@yumloop.net</a></td></tr>
     </table>
-  </section>
+  </div>
+</section>
 
-  <section class="close">
-    <div class="lockup"><div class="wm" style="margin-left:0; text-indent:.42em">Sightline</div><span class="lp">Logic puzzle</span></div>
-    <p class="sub" style="margin:18px auto 0">Play the current build on your own iPhone or iPad.</p>
+<section class="band close">
+  <div class="wrap">
+    <div class="lockup"><div class="wm">Sightline</div><span class="lp">Logic puzzle</span></div>
+    <p class="sub">Play the current build on your own iPhone or iPad.</p>
     <div class="actions">
-      <a class="solid" href="https://testflight.apple.com/join/9zAZfUp3">Play on TestFlight</a>
-      <a href="sightline-apple-media.zip" download>Download the media pack</a>
-      <a href="mailto:yoni@yumloop.net?subject=Sightline">Email the founder</a>
+      <a class="btn tf" href="https://testflight.apple.com/join/9zAZfUp3"><svg><use href="#tf"/></svg>Play on TestFlight</a>
+      <a class="btn" href="sightline-apple-media.zip" download>Download the media pack</a>
+      <a class="btn" href="mailto:yoni@yumloop.net?subject=Sightline">Email the founder</a>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p>© 2026 YUMLOOP GAMES LTD. Sightline is a trademark of Yumloop.</p>
@@ -225,15 +326,15 @@
   </div>
 </footer>
 <script>
-/* pause the loops that are off screen (battery and bandwidth); respect Reduced Motion by not autoplaying */
 /* Mac is shown only after the iPad build is verified on an Apple silicon Mac: set data-mac="on" on <html> and add clips/mac.mp4 */
 if (document.documentElement.getAttribute('data-mac') === 'on') [].forEach.call(document.querySelectorAll('video[data-src]'), function(v){ v.src = v.getAttribute('data-src'); v.autoplay = true; });
+/* pause loops that are off screen; with Reduced Motion nothing autoplays */
 (function(){
   var vids = [].slice.call(document.querySelectorAll('video'));
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); v.controls = true; }); return; }
   if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { rootMargin: '120px' });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { rootMargin: '160px' });
   vids.forEach(function(v){ io.observe(v); });
 })();
 </script>
